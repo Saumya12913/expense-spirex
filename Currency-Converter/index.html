@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Currency Converter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Currency Converter</h1>
+    <p class="subtitle">Live exchange rates for 150+ currencies</p>
+
+    <form id="converter-form" novalidate>
+      <label for="amount">Amount</label>
+      <input type="number" id="amount" value="1" min="0" step="any" inputmode="decimal" required>
+
+      <div class="row">
+        <div class="field">
+          <label for="from">From</label>
+          <select id="from"></select>
+        </div>
+
+        <button type="button" id="swap" class="swap" aria-label="Swap currencies" title="Swap">&#8644;</button>
+
+        <div class="field">
+          <label for="to">To</label>
+          <select id="to"></select>
+        </div>
+      </div>
+
+      <button type="submit" id="convert" class="primary">Convert</button>
+    </form>
+
+    <section id="result" class="result" aria-live="polite" hidden>
+      <p id="result-from" class="result-from"></p>
+      <p id="result-to" class="result-to"></p>
+      <p id="result-rate" class="result-rate"></p>
+    </section>
+
+    <p id="error" class="error" role="alert" hidden></p>
+    <p id="updated" class="updated"></p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
